@@ -1,0 +1,16 @@
+{
+  "id": "cron-manager",
+  "name": "Cron Manager",
+  "description": "Sends prompts to new agents on a schedule, without filling the workspace list.",
+  "requirements": { "paseo": ">=0.22.0" },
+  "icon": "assets/icon.png",
+  "media": ["assets/screenshot-en.png", "assets/form-en.png"],
+  "translations": {
+    "de": {
+      "name": "Cron-Manager",
+      "description": "Schickt Prompts nach Zeitplan an neue Agents, ohne die Workspace-Liste zu füllen.",
+      "media": ["assets/screenshot-de.png", "assets/form-de.png"]
+    }
+  },
+  "build": [["npm", "ci", "--omit=dev", "--ignore-scripts"]]
+}

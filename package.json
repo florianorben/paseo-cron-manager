@@ -1,0 +1,51 @@
+{
+  "name": "cron-manager",
+  "version": "1.7.1",
+  "description": "Sends prompts to new agents on a schedule, without filling the workspace list.",
+  "keywords": [
+    "paseo",
+    "paseo-plugin"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "README.de.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "index.client.tsx",
+    "index.server.ts",
+    "client/",
+    "server/",
+    "shared/",
+    "assets/",
+    "npm-shrinkwrap.json"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@getpaseo/client": "0.22.0",
+    "@getpaseo/protocol": "0.22.0",
+    "zod-aot": "0.22.0"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.22.0",
+    "@tanstack/react-query": "^5.90.11",
+    "@types/node": "^20.9.0",
+    "@types/react": "~19.2.0",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "tsx": "4.23.16",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/florianorben/paseo-cron-manager.git"
+  }
+}
