@@ -43,7 +43,9 @@ async function setup(t: { after(fn: () => unknown): void }) {
     preferences: async () => preferencesSchema.parse(state.preferences), notify: async input => { state.notes.push(input); return { status: "sent", notificationId: "n" }; },
   });
   const scheduler = open();
-  t.after(async () => { scheduler.stop(); await store.close(); await rm(directory, { recursive: true }); });
+  // The timers of the scheduler do not keep a process alive. In Paseo the plugin host does that.
+  const alive = setInterval(() => {}, 1000);
+  t.after(async () => { clearInterval(alive); scheduler.stop(); await store.close(); await rm(directory, { recursive: true }); });
   const cron = (fields: Partial<Cron> = {}): Cron => ({
     id: "c", name: "Check", prompt: "Look", expression: "0 9 * * *", timezone: "UTC", target: { kind: "project", id: "p", worktree: false }, targetName: "shop", agent: null,
     hidden: true, archive: true, catchUp: true, enabled: true, locale: "en", createdAt: "", updatedAt: "", nextRunAt: "2026-01-01T09:00:00.000Z", runs: [], ...fields,
